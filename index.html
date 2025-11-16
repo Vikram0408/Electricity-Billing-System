@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electricity Billing System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+    <h1>⚡ Electricity Billing System</h1>
+
+    <button id="darkToggle">🌙 Dark Mode</button>
+</div>
+
+<div class="container">
+
+    <div class="form-box">
+        <h2>Generate New Bill</h2>
+
+        <label>Consumer Name</label>
+        <input type="text" id="name" placeholder="Enter name">
+
+        <label>Units Consumed (kWh)</label>
+        <input type="number" id="units" placeholder="Example: 250">
+
+        <button onclick="calculateBill()">Calculate Bill</button>
+    </div>
+
+    <div class="result-section">
+        <h2>Bill Details</h2>
+        <pre id="result"></pre>
+
+        <button onclick="printBill()">🖨 Print Bill</button>
+        <button onclick="downloadPDF()">📄 Download PDF</button>
+        <button onclick="saveBill()">💾 Save to History</button>
+    </div>
+
+    <hr>
+
+    <h2>Billing History</h2>
+    <table id="historyTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Units</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+</div>
+
+<script src="tariff.js"></script>
+<script src="history.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

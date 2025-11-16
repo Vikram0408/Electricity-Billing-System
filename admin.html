@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin – Tariff Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Admin: Edit Tariff Rates</h1>
+
+    <label>0–100 units rate</label>
+    <input id="slab1">
+
+    <label>101–200 units rate</label>
+    <input id="slab2">
+
+    <label>201–300 units rate</label>
+    <input id="slab3">
+
+    <label>Above 300 units rate</label>
+    <input id="slab4">
+
+    <label>Fixed Charge</label>
+    <input id="fixed">
+
+    <button onclick="saveTariff()">Save Changes</button>
+</div>
+
+<script src="tariff.js"></script>
+<script>
+    document.getElementById("slab1").value = tariff.slab1;
+    document.getElementById("slab2").value = tariff.slab2;
+    document.getElementById("slab3").value = tariff.slab3;
+    document.getElementById("slab4").value = tariff.slab4;
+    document.getElementById("fixed").value = tariff.fixedCharge;
+
+    function saveTariff() {
+        updateTariff({
+            slab1: parseFloat(slab1.value),
+            slab2: parseFloat(slab2.value),
+            slab3: parseFloat(slab3.value),
+            slab4: parseFloat(slab4.value),
+            fixedCharge: parseFloat(fixed.value),
+            taxRate: 0.05
+        });
+
+        alert("Tariff updated successfully!");
+    }
+</script>
+</body>
+</html>
